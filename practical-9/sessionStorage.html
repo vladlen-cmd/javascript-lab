@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    
+    <input type="text" id="userInput" placeholder="Enter some text">
+    <button onclick="saveData()">Save Data</button>
+    <button onclick="clearData()">Clear Data</button>
+    
+    <p>Saved data: <span id="displayData"></span></p>
+
+    <script>
+        window.onload = function() {
+            loadData();
+        };
+
+        function saveData() {
+            const input = document.getElementById('userInput').value;
+            sessionStorage.setItem('userData', input);
+            displayData();
+        }
+
+        function loadData() {
+            const savedData = sessionStorage.getItem('userData');
+            if (savedData) {
+                document.getElementById('userInput').value = savedData;
+                displayData();
+            }
+        }
+
+        function displayData() {
+            const data = sessionStorage.getItem('userData') || 'No data saved';
+            document.getElementById('displayData').textContent = data;
+        }
+
+        function clearData() {
+            sessionStorage.removeItem('userData');
+            document.getElementById('userInput').value = '';
+            displayData();
+        }
+    </script>
+</body>
+</html>

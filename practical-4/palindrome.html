@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Palindrome Checker</title>
+</head>
+<body>
+    <h1>Number Palindrome Checker</h1>
+    <input type="number" id="numberInput" placeholder="Enter a number">
+    <button onclick="checkPalindrome()">Check Palindrome</button>
+    <p id="result"></p>
+
+    <script>
+        function reverseNumber(num) {
+            let reversed = 0;
+            let original = Math.abs(num);
+            
+            while (original > 0) {
+                reversed = reversed * 10 + original % 10;
+                original = Math.floor(original / 10);
+            }
+            
+            return num < 0 ? -reversed : reversed;
+        }
+
+        function isPalindrome(num) {
+            return num === reverseNumber(num);
+        }
+
+        function checkPalindrome() {
+            const input = document.getElementById('numberInput');
+            const result = document.getElementById('result');
+            const number = parseInt(input.value);
+            
+            if (isNaN(number)) {
+                result.textContent = 'Please enter a valid number';
+                return;
+            }
+            
+            const reversed = reverseNumber(number);
+            const palindrome = isPalindrome(number);
+            
+            result.innerHTML = `
+                Original: ${number}<br>
+                Reversed: ${reversed}<br>
+                Is Palindrome: ${palindrome ? 'Yes' : 'No'}
+            `;
+        }
+    </script>
+</body>
+</html>

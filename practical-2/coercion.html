@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coercion</title>
+</head>
+<body>
+    <h1>Type Coercion</h1>
+    
+    <script>
+        let num = 42;
+        let str = "The answer is " + num;
+        document.write("<p>String coercion: " + str + "</p>");
+        
+        let strNum = "10";
+        let result = strNum * 2; 
+        document.write("<p>Numeric coercion: " + result + "</p>");
+        
+        let value = 0;
+        if (value) {
+            document.write("<p>This won't show</p>");
+        } else {
+            document.write("<p>Boolean coercion: 0 is falsy</p>");
+        }
+        
+        let comparison = (5 == "5"); 
+        document.write("<p>Equality coercion: 5 == '5' is " + comparison + "</p>");
+    </script>
+</body>
+</html>

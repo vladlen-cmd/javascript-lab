@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🚦 Traffic Signal Control System</h1>
+            <p>Automatic and Manual Traffic Light Management</p>
+        </header>
+
+        <div class="controls-panel">
+            <div class="control-group">
+                <h3>Signal Controls</h3>
+                <button id="startBtn" onclick="startAutomatic()">Start Automatic</button>
+                <button id="stopBtn" onclick="stopAutomatic()">Stop Automatic</button>
+                <button id="resetBtn" onclick="resetSignals()">Reset All</button>
+            </div>
+
+            <div class="control-group">
+                <h3>Manual Controls</h3>
+                <button onclick="setRedLight()">Manual Red</button>
+                <button onclick="setYellowLight()">Manual Yellow</button>
+                <button onclick="setGreenLight()">Manual Green</button>
+            </div>
+
+            <div class="control-group">
+                <h3>Timing Settings</h3>
+                <label for="redTime">Red Duration (seconds):</label>
+                <input type="number" id="redTime" value="10" min="5" max="60">
+                
+                <label for="yellowTime">Yellow Duration (seconds):</label>
+                <input type="number" id="yellowTime" value="3" min="2" max="10">
+                
+                <label for="greenTime">Green Duration (seconds):</label>
+                <input type="number" id="greenTime" value="15" min="5" max="60">
+            </div>
+        </div>
+
+        <div class="traffic-signals-area">
+            <div class="intersection">
+                <h2>Main Intersection</h2>
+                
+                <!-- North-South Traffic Signal -->
+                <div class="signal-container" id="northSouthSignal">
+                    <h3>North ↔ South Traffic</h3>
+                    <div class="traffic-light">
+                        <div class="light red" id="ns-red"></div>
+                        <div class="light yellow" id="ns-yellow"></div>
+                        <div class="light green" id="ns-green"></div>
+                    </div>
+                    <div class="signal-status" id="ns-status">Ready</div>
+                    <div class="countdown" id="ns-countdown">--</div>
+                </div>
+
+                <!-- East-West Traffic Signal -->
+                <div class="signal-container" id="eastWestSignal">
+                    <h3>East ↔ West Traffic</h3>
+                    <div class="traffic-light">
+                        <div class="light red" id="ew-red"></div>
+                        <div class="light yellow" id="ew-yellow"></div>
+                        <div class="light green" id="ew-green"></div>
+                    </div>
+                    <div class="signal-status" id="ew-status">Ready</div>
+                    <div class="countdown" id="ew-countdown">--</div>
+                </div>
+            </div>
+
+            <!-- Pedestrian Signals -->
+            <div class="pedestrian-section">
+                <h3>Pedestrian Crossings</h3>
+                <div class="pedestrian-signals" id="pedestrianSignals">
+                    <!-- Pedestrian signals will be dynamically created here -->
+                </div>
+                <button onclick="addPedestrianSignal()">Add Pedestrian Signal</button>
+            </div>
+        </div>
+
+        <div class="information-panel">
+            <div class="status-board">
+                <h3>System Status</h3>
+                <div class="status-item">
+                    <span>System Mode:</span>
+                    <span id="systemMode">Manual</span>
+                </div>
+                <div class="status-item">
+                    <span>Current Cycle:</span>
+                    <span id="currentCycle">Stopped</span>
+                </div>
+                <div class="status-item">
+                    <span>Cycles Completed:</span>
+                    <span id="cyclesCompleted">0</span>
+                </div>
+                <div class="status-item">
+                    <span>Total Runtime:</span>
+                    <span id="totalRuntime">00:00:00</span>
+                </div>
+            </div>
+
+            <div class="activity-log">
+                <h3>Activity Log</h3>
+                <div id="logContainer" class="log-container">
+                    <p class="no-activity">No activity yet</p>
+                </div>
+                <button onclick="clearLog()">Clear Log</button>
+            </div>
+        </div>
+
+        <div class="emergency-panel">
+            <h3>🚨 Emergency Controls</h3>
+            <button onclick="emergencyStop()" class="emergency-btn">Emergency Stop</button>
+            <button onclick="emergencyFlashing()" class="emergency-btn">Emergency Flashing</button>
+            <button onclick="maintenanceMode()" class="emergency-btn">Maintenance Mode</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

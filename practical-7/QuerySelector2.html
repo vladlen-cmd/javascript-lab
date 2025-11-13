@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <p class = "para">This is a paragraph.</p>
+        <p class = "para">This is another paragraph.</p>
+        <button onclick="changeText()">Change Text</button>
+        <script>
+            function highlight(){
+                let elements = document.querySelectorAll(".para");
+                elements.forEach(element => {
+                    element.style.backgroundColor = "yellow";
+                });
+            }
+            function changeText(){
+                highlight();
+                let elements = document.querySelectorAll(".para");
+                elements.forEach(element => {
+                    element.innerHTML = "Text changed using querySelectorAll() method";
+                });
+            }
+        </script>
+    </body>
+</html>

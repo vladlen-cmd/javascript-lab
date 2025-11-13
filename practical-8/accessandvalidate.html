@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access and Validation</title>
+    <style>
+        .error { color: red; font-size: 14px; }
+        .form-group { margin-bottom: 15px; }
+        input, select { padding: 8px; margin: 5px 0; }
+        .invalid { border: 2px solid red; }
+        .valid { border: 2px solid green; }
+    </style>
+</head>
+<body>
+    <h1>Form Validation</h1>
+    
+    <form id="userForm">
+        <div class="form-group">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            <span class="error" id="nameError"></span>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            <span class="error" id="emailError"></span>
+        </div>
+        
+        <div class="form-group">
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" min="18" max="100" required>
+            <span class="error" id="ageError"></span>
+        </div>
+        
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        const form = document.getElementById('userForm');
+        const nameField = document.getElementById('name');
+        const emailField = document.getElementById('email');
+        const ageField = document.getElementById('age');
+
+        // Real-time validation
+        nameField.addEventListener('blur', validateName);
+        emailField.addEventListener('blur', validateEmail);
+        ageField.addEventListener('blur', validateAge);
+
+        // Form submission validation
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (validateForm()) {
+                alert('Form submitted successfully!');
+            }
+        });
+
+        function validateName() {
+            const name = nameField.value.trim();
+            const error = document.getElementById('nameError');
+            
+            if (name.length < 2) {
+                showError(nameField, error, 'Name must be at least 2 characters');
+                return false;
+            }
+            showSuccess(nameField, error);
+            return true;
+        }
+
+        function validateEmail() {
+            const email = emailField.value.trim();
+            const error = document.getElementById('emailError');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailRegex.test(email)) {
+                showError(emailField, error, 'Please enter a valid email');
+                return false;
+            }
+            showSuccess(emailField, error);
+            return true;
+        }
+
+        function validateAge() {
+            const age = parseInt(ageField.value);
+            const error = document.getElementById('ageError');
+            
+            if (isNaN(age) || age < 18 || age > 100) {
+                showError(ageField, error, 'Age must be between 18 and 100');
+                return false;
+            }
+            showSuccess(ageField, error);
+            return true;
+        }
+
+        function validateForm() {
+            return validateName() && validateEmail() && validateAge();
+        }
+
+        function showError(field, errorElement, message) {
+            field.classList.remove('valid');
+            field.classList.add('invalid');
+            errorElement.textContent = message;
+        }
+
+        function showSuccess(field, errorElement) {
+            field.classList.remove('invalid');
+            field.classList.add('valid');
+            errorElement.textContent = '';
+        }
+    </script>
+</body>
+</html>

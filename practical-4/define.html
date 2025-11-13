@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript</title>
+</head>
+<body>
+    <h1>My HTML Page</h1>
+    <p id="demo">Hello World!</p>
+    <button onclick="changeText()">Click Me</button>
+
+    <script>
+        function changeText() {
+            document.getElementById("demo").innerHTML = "Text changed by JavaScript!";
+        }
+        
+        console.log("Page loaded successfully");
+    </script>
+</body>
+</html>

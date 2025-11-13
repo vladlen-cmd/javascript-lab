@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Type Conversion Examples</title>
+</head>
+<body>
+    <h1>Type Conversion in JavaScript</h1>
+    
+    <button onclick="stringToNumber()">String to Number</button>
+    <button onclick="numberToString()">Number to String</button>
+    <button onclick="booleanConversion()">Boolean Conversion</button>
+    
+    <p id="output"></p>
+
+    <script>
+        function stringToNumber() {
+            let str = "123";
+            let num = Number(str);
+            document.getElementById("output").innerHTML = 
+                `String "${str}" converted to number: ${num} (type: ${typeof num})`;
+        }
+
+        function numberToString() {
+            let num = 456;
+            let str = String(num);
+            document.getElementById("output").innerHTML = 
+                `Number ${num} converted to string: "${str}" (type: ${typeof str})`;
+        }
+
+        function booleanConversion() {
+            let truthy = Boolean(1);
+            let falsy = Boolean(0);
+            document.getElementById("output").innerHTML = 
+                `Boolean(1): ${truthy}, Boolean(0): ${falsy}`;
+        }
+    </script>
+</body>
+</html>

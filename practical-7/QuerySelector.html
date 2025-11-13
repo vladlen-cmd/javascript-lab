@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+    <nav>
+        <ul>
+            <li><a href="getElementByID.html">getElementByID</a></li>
+            <li><a href="QuerySelector.html">QuerySelector</a></li>
+        </ul>
+    </nav>
+    <h1 id="myText">This is a heading</h1>
+    <button onclick="changeText()">Change Text</button>
+    <script>
+        function changeText(){
+            let element = document.querySelector("#myText");
+            element.innerHTML = "Text changed using querySelector() method";
+        }
+    </script>
+</body>
+</html>

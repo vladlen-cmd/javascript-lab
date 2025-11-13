@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .grade-a-plus { background-color: #28a745; color: white; }
+        .grade-a { background-color: #17a2b8; color: white; }
+        .grade-b { background-color: #ffc107; color: black; }
+        .grade-c { background-color: #fd7e14; color: white; }
+        .grade-fail { background-color: #dc3545; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Grade Calculator</h1>
+        <p>Enter your marks to get your grade:</p>
+        
+        <input type="number" id="marks" placeholder="Enter marks (0-100)" min="0" max="100">
+        <button onclick="calculateGrade()">Calculate Grade</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculateGrade() {
+            const marks = parseInt(document.getElementById('marks').value);
+            const resultDiv = document.getElementById('result');
+            
+            if (isNaN(marks) || marks < 0 || marks > 100) {
+                resultDiv.innerHTML = '<div class="result">Please enter valid marks between 0-100</div>';
+                resultDiv.className = 'grade-fail';
+                return;
+            }
+            
+            let grade;
+            let className;
+            
+            if (marks > 90) {
+                grade = 'A+';
+                className = 'grade-a-plus';
+            } else if (marks >= 80 && marks <= 90) {
+                grade = 'A';
+                className = 'grade-a';
+            } else if (marks >= 66 && marks <= 80) {
+                grade = 'B';
+                className = 'grade-b';
+            } else if (marks >= 50 && marks <= 65) {
+                grade = 'C';
+                className = 'grade-c';
+            } else {
+                grade = 'F';
+                className = 'grade-fail';
+            }
+            
+            resultDiv.innerHTML = `<div class="result ${className}">Your Grade: ${grade} (Marks: ${marks})</div>`;
+        }
+        
+        document.getElementById('marks').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                calculateGrade();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Student Management System</h1>
+            <p>View student records and class schedules</p>
+        </header>
+
+        <div class="controls">
+            <button id="loadStudents" onclick="loadStudentRecords()">Load Student Records</button>
+            <button id="loadSchedule" onclick="loadClassSchedule()">Load Class Schedule</button>
+            <button id="refreshData" onclick="refreshAllData()">Refresh All Data</button>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('students')">Student Records</button>
+            <button class="tab-btn" onclick="showTab('schedule')">Class Schedule</button>
+        </div>
+
+        <div id="students-section" class="section active">
+            <div class="section-header">
+                <h2>Student Records</h2>
+                <div class="stats">
+                    <span id="studentCount">Total Students: 0</span>
+                    <span id="averageGrade">Average Grade: -</span>
+                </div>
+            </div>
+            
+            <div id="students-loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Loading student records...</p>
+            </div>
+            
+            <div id="students-error" class="error hidden"></div>
+            
+            <div class="table-container">
+                <table id="students-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Year</th>
+                            <th>Grade</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="students-tbody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="schedule-section" class="section">
+            <div class="section-header">
+                <h2>Class Schedule</h2>
+                <div class="stats">
+                    <span id="classCount">Total Classes: 0</span>
+                    <span id="currentDay">Today: Monday</span>
+                </div>
+            </div>
+            
+            <div id="schedule-loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Loading class schedule...</p>
+            </div>
+            
+            <div id="schedule-error" class="error hidden"></div>
+            
+            <div class="table-container">
+                <table id="schedule-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Subject</th>
+                            <th>Instructor</th>
+                            <th>Room</th>
+                            <th>Day</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody id="schedule-tbody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="summary-cards">
+            <div class="card">
+                <h3>Quick Stats</h3>
+                <p id="totalRecords">Total Records: 0</p>
+                <p id="lastUpdated">Last Updated: Never</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

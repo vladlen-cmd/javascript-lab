@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Match Page</title>
+</head>
+<body>
+    <div id="output"></div>
+    <script>
+        const text = "The quick brown fox jumps over the lazy dog";
+        const email = "user@example.com";
+        const phone = "123-456-7890";
+        
+        let output = "<h2>String match() Examples:</h2>";
+
+        const match1 = text.match(/fox/);
+        output += `<p>Find 'fox': ${match1 ? match1[0] : 'Not found'}</p>`;
+
+        const match2 = text.match(/o/g);
+        output += `<p>Find all 'o': [${match2 ? match2.join(', ') : 'None'}]</p>`;
+
+        const match3 = text.match(/THE/i);
+        output += `<p>Find 'THE' (case insensitive): ${match3 ? match3[0] : 'Not found'}</p>`;
+
+        const emailMatch = email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+        output += `<p>Email valid: ${emailMatch ? 'Yes' : 'No'}</p>`;
+
+        const phoneMatch = phone.match(/(\d{3})-(\d{3})-(\d{4})/);
+        output += `<p>Phone parts: ${phoneMatch ? `Area: ${phoneMatch[1]}, Exchange: ${phoneMatch[2]}, Number: ${phoneMatch[3]}` : 'Invalid'}</p>`;
+        
+        document.getElementById('output').innerHTML = output;
+    </script>
+</body>
+</html>

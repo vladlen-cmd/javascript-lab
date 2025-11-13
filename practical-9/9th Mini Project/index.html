@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎨 Theme Switcher</h1>
+            <p>Your preferences are automatically saved</p>
+        </header>
+
+        <div class="settings-panel">
+            <div class="setting-group">
+                <h3>Theme Selection</h3>
+                <div class="theme-options">
+                    <button class="theme-btn" data-theme="light" onclick="switchTheme('light')">
+                        <span class="theme-preview light-preview"></span>
+                        Light
+                    </button>
+                    <button class="theme-btn" data-theme="dark" onclick="switchTheme('dark')">
+                        <span class="theme-preview dark-preview"></span>
+                        Dark
+                    </button>
+                    <button class="theme-btn" data-theme="blue" onclick="switchTheme('blue')">
+                        <span class="theme-preview blue-preview"></span>
+                        Blue
+                    </button>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <h3>Font Size</h3>
+                <div class="font-controls">
+                    <button onclick="changeFontSize('small')">Small</button>
+                    <button onclick="changeFontSize('medium')">Medium</button>
+                    <button onclick="changeFontSize('large')">Large</button>
+                </div>
+                <p class="sample-text">Sample text to preview font size</p>
+            </div>
+
+            <div class="setting-group">
+                <h3>Layout Preferences</h3>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="compactMode" onchange="toggleCompactMode()">
+                    <span class="checkmark"></span>
+                    Compact Mode
+                </label>
+                
+                <label class="checkbox-label">
+                    <input type="checkbox" id="animations" onchange="toggleAnimations()">
+                    <span class="checkmark"></span>
+                    Enable Animations
+                </label>
+            </div>
+
+            <div class="setting-group">
+                <h3>User Preferences</h3>
+                <input type="text" id="userName" placeholder="Enter your name" onchange="saveUserName()">
+                <select id="language" onchange="saveLanguage()">
+                    <option value="">Select Language</option>
+                    <option value="en">English</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                </select>
+            </div>
+
+            <div class="actions">
+                <button onclick="resetPreferences()" class="reset-btn">Reset All</button>
+                <button onclick="exportPreferences()" class="export-btn">Export Settings</button>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <h2>Welcome, <span id="displayName">User</span>!</h2>
+            <p>This is a sample content area to demonstrate the theme changes.</p>
+            <p>Your current theme and preferences are automatically saved using localStorage.</p>
+            
+            <div class="demo-card">
+                <h3>Demo Card</h3>
+                <p>This card shows how the theme affects different UI elements.</p>
+                <button class="demo-button">Sample Button</button>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <span id="statusMessage">Settings loaded successfully</span>
+            <span id="currentTheme">Theme: Light</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

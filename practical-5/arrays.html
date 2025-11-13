@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Manipulation </title>
+</head>
+<body>
+    <h1>Array Manipulation Methods</h1>
+    <div id="output"></div>
+
+    <script>
+        function log(message) {
+            document.getElementById('output').innerHTML += message + '<br>';
+        }
+
+        let fruits = ['apple', 'banana', 'orange'];
+        log('Initial array: ' + JSON.stringify(fruits));
+
+        fruits.push('grape');
+        log('After push("grape"): ' + JSON.stringify(fruits));
+
+        let popped = fruits.pop();
+        log('After pop(): ' + JSON.stringify(fruits) + ' (removed: ' + popped + ')');
+
+        fruits.unshift('strawberry');
+        log('After unshift("strawberry"): ' + JSON.stringify(fruits));
+
+        let shifted = fruits.shift();
+        log('After shift(): ' + JSON.stringify(fruits) + ' (removed: ' + shifted + ')');
+
+        fruits.splice(1, 1, 'kiwi', 'mango');
+        log('After splice(1, 1, "kiwi", "mango"): ' + JSON.stringify(fruits));
+
+        let sliced = fruits.slice(1, 3);
+        log('slice(1, 3): ' + JSON.stringify(sliced));
+        log('Original array unchanged: ' + JSON.stringify(fruits));
+    </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="section">
+        <h3>Email Validation & Information Extraction</h3>
+        <input type="text" id="emailInput" placeholder="Enter email address" value="sit.nagpur@siu.edu.in">
+        <button onclick="validateEmail()">Validate Email</button>
+        <div id="emailOutput"></div>
+    </div>
+
+    <div class="section">
+        <h3>Vowel Counter</h3>
+        <textarea id="vowelInput" rows="3" placeholder="Enter text to count vowels">Welcome to Symbiosis Institute of Technology Nagpur.</textarea>
+        <button onclick="countVowels()">Count Vowels</button>
+        <div id="vowelOutput"></div>
+    </div>
+
+    <div class="section">
+        <h3>Paragraph Reverser</h3>
+        <textarea id="reverseInput" rows="4" placeholder="Enter paragraph to reverse">We have a vibrant campus, do vist.</textarea>
+        <button onclick="reverseText()">Reverse Text</button>
+        <div id="reverseOutput"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

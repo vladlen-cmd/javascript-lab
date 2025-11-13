@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <h1 class="myText">This is a heading</h1>
+        <button onclick="addHeading()">Add Heading</button>
+        <script>
+            function addHeading(){
+                let newHeading = document.createElement("h2");
+                let textNode = document.createTextNode("This is a new heading created using createElement() method");
+                newHeading.appendChild(textNode);
+                document.body.appendChild(newHeading);
+            }
+        </script>
+</html>

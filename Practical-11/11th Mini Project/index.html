@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Scheduler - Live Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📅 Class Scheduler</h1>
+            <div class="current-info">
+                <div id="currentTime" class="current-time"></div>
+                <div id="currentDate" class="current-date"></div>
+                <div id="nextClass" class="next-class">Next class loading...</div>
+            </div>
+        </header>
+
+        <div class="controls">
+            <button onclick="toggleScheduler()" id="toggleBtn">Start Scheduler</button>
+            <button onclick="resetAlerts()">Reset Alerts</button>
+            <button onclick="changeDay()">Change Day</button>
+            <div class="status">
+                <span id="schedulerStatus">Stopped</span>
+                <span id="activeClass">No active class</span>
+            </div>
+        </div>
+
+        <div class="day-selector">
+            <h3>Select Day:</h3>
+            <div class="day-buttons">
+                <button class="day-btn active" onclick="selectDay('monday')">Monday</button>
+                <button class="day-btn" onclick="selectDay('tuesday')">Tuesday</button>
+                <button class="day-btn" onclick="selectDay('wednesday')">Wednesday</button>
+                <button class="day-btn" onclick="selectDay('thursday')">Thursday</button>
+                <button class="day-btn" onclick="selectDay('friday')">Friday</button>
+            </div>
+        </div>
+
+        <div class="schedule-container">
+            <h2>Today's Schedule - <span id="selectedDay">Monday</span></h2>
+            <div class="schedule-grid" id="scheduleGrid">
+            </div>
+        </div>
+
+        <div class="time-remaining" id="timeRemaining">
+            <h3>Time Until Next Class</h3>
+            <div class="countdown-display" id="countdownDisplay">--:--:--</div>
+            <div class="next-class-info" id="nextClassInfo">No upcoming classes</div>
+        </div>
+
+        <div class="alerts-panel">
+            <h3>Recent Alerts</h3>
+            <div id="alertsList" class="alerts-list">
+                <p class="no-alerts">No alerts yet</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="alertModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔔 Class Alert</h2>
+                <span class="close" onclick="closeAlert()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="alertMessage"></div>
+                <div class="alert-actions">
+                    <button onclick="snoozeAlert()" class="snooze-btn">Snooze (5 min)</button>
+                    <button onclick="closeAlert()" class="dismiss-btn">Dismiss</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

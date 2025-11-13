@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div id="output"></div>
+
+    <script>
+        const output = document.getElementById('output');
+        
+        const text = "Hello World! Welcome to JavaScript World!";
+
+        let result1 = text.indexOf("World");
+        let result2 = text.indexOf("world");
+        let result3 = text.indexOf("JavaScript");
+        let result4 = text.indexOf("Python"); 
+
+        let result5 = text.indexOf("World", 15); 
+
+        output.innerHTML = `
+            <h3>Text: "${text}"</h3>
+            <p>indexOf("World"): ${result1}</p>
+            <p>indexOf("world"): ${result2} (case sensitive)</p>
+            <p>indexOf("JavaScript"): ${result3}</p>
+            <p>indexOf("Python"): ${result4} (not found returns -1)</p>
+            <p>indexOf("World", 15): ${result5} (search from position 15)</p>
+        `;
+    </script>
+</body>
+</html>

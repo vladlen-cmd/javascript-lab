@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Function Examples</title>
+</head>
+<body>
+    <button onclick="myFunction()">Click Me</button>
+    
+    <body onload="initFunction()">
+    
+    <script>
+        function myFunction() {
+            alert("Button clicked!");
+        }
+        
+        function initFunction() {
+            console.log("Page loaded");
+        }
+        
+        myFunction();
+    </script>
+    
+    <script>
+        (function() {
+            console.log("This runs immediately");
+        })();
+    </script>
+</body>
+</html>

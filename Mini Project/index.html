@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bear Foundation</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span>Bear Foundation</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#" class="nav-link active" data-section="home">Home</a>
+                <a href="#" class="nav-link" data-section="about">About</a>
+                <a href="#" class="nav-link" data-section="contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+    <section id="home" class="section active">
+        <div class="container">
+            <h1>Welcome to Bear Foundation</h1>
+            <p>Help us make a difference across India</p>
+            <button class="donate-button" onclick="showDonationForm()">Donate Now</button>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <h3 id="total-donations">0</h3>
+                    <p>Total Donations</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="total-amount">0 ₹</h3>
+                    <p>Amount Raised</p>
+                </div>
+            </div>
+            <div id="donation-form-container" class="form-container" style="display: none;">
+                <h2>Make a Donation</h2>
+                <form id="donation-form">
+                    <div class="form-group">
+                        <label for="donor-name">Name:</label>
+                        <input type="text" id="donor-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="donor-email">Email:</label>
+                        <input type="email" id="donor-email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="donation-amount">Amount (₹):</label>
+                        <input type="number" id="donation-amount" required min="1">
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Submit Donation</button>
+                    <button type="button" class="cancel-btn" onclick="hideDonationForm()">Cancel</button>
+                </form>
+            </div>
+            <div class="recent-donations">
+                <h2>Recent Donations</h2>
+                <div id="donations-list">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="about" class="section">
+        <div class="container">
+            <h1>About Us</h1>
+            <div class="about-content">
+                <h2>Our Mission</h2>
+                <p>We are dedicated to making positive change in communities across India. Through your generous donations, we support various causes including education, healthcare, rural development, and disaster relief.</p>
+                
+                <h2>What We Do</h2>
+                <ul>
+                    <li>Provide educational support to underprivileged children in rural and urban India</li>
+                    <li>Wildlife conservation and protection of endangered species across India</li>
+                    <li>Support healthcare initiatives in remote villages and urban slums</li>
+                    <li>Respond to natural disasters like floods, cyclones, and earthquakes</li>
+                    <li>Fund skill development and employment programs</li>
+                    <li>Support women empowerment and child welfare initiatives</li>
+                </ul>
+                
+                <h2>Our Impact</h2>
+                <p>Since our founding, we have helped thousands of families across India through the generosity of donors like you. Every rupee contributed makes a meaningful difference in someone's life.</p>
+            </div>
+        </div>
+    </section>
+    <section id="contact" class="section">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>Get In Touch</h2>
+                    <p><strong>Address:</strong> Symbiosis Institute of Technology, Nagpur, Maharashtra 440008</p>
+                    <p><strong>Phone:</strong> +91 9021331219</p>
+                    <p><strong>Email:</strong> info@bearfoundation.org</p>
+                </div>
+                <div class="contact-form">
+                    <h2>Send Message</h2>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="contact-name">Name:</label>
+                            <input type="text" id="contact-name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-email">Email:</label>
+                            <input type="email" id="contact-email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-message">Message:</label>
+                            <textarea id="contact-message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>  
+        </div>
+    </section>
+    <div id="success-message" class="success-message">
+        <span id="success-text"></span>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Bear Foundation. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

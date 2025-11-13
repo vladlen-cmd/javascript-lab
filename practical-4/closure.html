@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Closures</title>
+</head>
+<body>
+    <h1>Closure</h1>
+    
+    <button id="counter-btn">Click me (Counter)</button>
+    <p id="counter-display">Count: 0</p>
+    
+    <button id="greeting-btn">Say Hello</button>
+    <p id="greeting-display"></p>
+
+    <script>
+        const createCounter = function() {
+            let count = 0;
+            return function() {
+                count++;
+                return count;
+            };
+        };
+
+        const counter = createCounter();
+        
+        document.getElementById('counter-btn').onclick = function() {
+            const newCount = counter();
+            document.getElementById('counter-display').textContent = `Count: ${newCount}`;
+        };
+
+        const createGreeter = function(name) {
+            const privateName = name;
+            return function(greeting) {
+                return `${greeting}, ${privateName}!`;
+            };
+        };
+
+        const greeter = createGreeter('World');
+        
+        document.getElementById('greeting-btn').onclick = function() {
+            const message = greeter('Hello');
+            document.getElementById('greeting-display').textContent = message;
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Methods</title>
+</head>
+<body>
+    <h1>Array Methods</h1>
+    <div id="output"></div>
+
+    <script>
+        const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        const output = document.getElementById('output');
+
+        const doubled = numbers.map(num => num * 2);
+        output.innerHTML += `<h3>Map (doubled):</h3><p>[${doubled.join(', ')}]</p>`;
+
+        const evens = numbers.filter(num => num % 2 === 0);
+        output.innerHTML += `<h3>Filter (evens):</h3><p>[${evens.join(', ')}]</p>`;
+
+        const sum = numbers.reduce((acc, num) => acc + num, 0);
+        output.innerHTML += `<h3>Reduce (sum):</h3><p>${sum}</p>`;
+
+        let forEachResult = '';
+        numbers.forEach((num, index) => {
+            forEachResult += `Index ${index}: ${num}<br>`;
+        });
+        output.innerHTML += `<h3>ForEach (with index):</h3><p>${forEachResult}</p>`;
+    </script>
+</body>
+</html>

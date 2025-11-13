@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Max and Min Numbers</title>
+</head>
+<body>
+    <h1>Find Maximum and Minimum Values</h1>
+    <div id="result"></div>
+
+    <script>
+        const numbers = [23, 45, 12, 78, 56, 89, 34, 67, 1, 99];
+        
+        const maxValue = Math.max(...numbers);
+        const minValue = Math.min(...numbers);
+        
+        document.getElementById('result').innerHTML = `
+            <p><strong>Array:</strong> [${numbers.join(', ')}]</p>
+            <p><strong>Maximum value:</strong> ${maxValue}</p>
+            <p><strong>Minimum value:</strong> ${minValue}</p>
+        `;
+    </script>
+</body>
+</html>

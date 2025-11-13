@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Admission Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-header">
+            <h1>🏋️ Gym Admission Form</h1>
+            <p>Join our fitness community today!</p>
+        </div>
+        
+        <form id="gymForm" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+                <label for="fullName">Full Name:</label>
+                <input type="text" id="fullName" name="fullName" 
+                       onblur="validateName()" 
+                       oninput="clearError('fullName')"
+                       placeholder="Enter your full name" required>
+                <span class="error" id="fullNameError"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" 
+                       onblur="validateEmail()" 
+                       oninput="clearError('email')"
+                       placeholder="Enter your email" required>
+                <span class="error" id="emailError"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" 
+                       onblur="validatePhone()" 
+                       oninput="clearError('phone')"
+                       placeholder="Enter your phone number" required>
+                <span class="error" id="phoneError"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="age">Age:</label>
+                <input type="number" id="age" name="age" 
+                       onblur="validateAge()" 
+                       onchange="validateAge()"
+                       oninput="clearError('age')"
+                       min="16" max="70" placeholder="Enter your age" required>
+                <span class="error" id="ageError"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="gender">Gender:</label>
+                <select id="gender" name="gender" 
+                        onchange="validateGender()" required>
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+                <span class="error" id="genderError"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="membership">Membership Type:</label>
+                <select id="membership" name="membership" 
+                        onchange="validateMembership()" required>
+                    <option value="">Select Membership</option>
+                    <option value="basic">Basic - $30/month</option>
+                    <option value="premium">Premium - $50/month</option>
+                    <option value="vip">VIP - $80/month</option>
+                </select>
+                <span class="error" id="membershipError"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="experience">Fitness Experience:</label>
+                <select id="experience" name="experience" 
+                        onchange="validateExperience()" required>
+                    <option value="">Select Experience Level</option>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+                <span class="error" id="experienceError"></span>
+            </div>
+            
+            <div class="form-group checkbox-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="terms" name="terms" 
+                           onchange="validateTerms()" required>
+                    <span class="checkmark"></span>
+                    I agree to the terms and conditions
+                </label>
+                <span class="error" id="termsError"></span>
+            </div>
+            
+            <div class="form-group checkbox-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="newsletter" name="newsletter" 
+                           onchange="handleNewsletterChange(this)">
+                    <span class="checkmark"></span>
+                    Subscribe to newsletter for fitness tips
+                </label>
+                <p id="newsletterOutput" class="info-text"></p>
+            </div>
+            
+            <div class="submit-section">
+                <button type="submit" id="submitBtn" disabled>
+                    Join Gym
+                </button>
+                <div class="form-status" id="formStatus"></div>
+            </div>
+        </form>
+        
+        <div id="successMessage" class="success-message hidden">
+            <h2>🎉 Welcome to Our Gym!</h2>
+            <p>Your admission form has been submitted successfully.</p>
+            <div id="membershipDetails"></div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

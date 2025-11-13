@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Data with setTimeout</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .loading {
+            color: #666;
+            font-style: italic;
+        }
+        .user-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JSON Data Display with setTimeout</h1>
+        <div id="loading" class="loading">Loading data...</div>
+        <div id="data-container"></div>
+    </div>
+
+    <script>
+        const jsonData = `{
+            "users": [
+                {
+                    "id": 1,
+                    "name": "Raj Patel",
+                    "email": "raj@example.com",
+                    "city": "Mumbai"
+                },
+                {
+                    "id": 2,
+                    "name": "Priya Sharma",
+                    "email": "priya@example.com",
+                    "city": "Delhi"
+                },
+                {
+                    "id": 3,
+                    "name": "Arjun Singh",
+                    "email": "arjun@example.com",
+                    "city": "Bangalore"
+                }
+            ]
+        }`;
+
+        function parseAndDisplayData() {
+            setTimeout(() => {
+                try {
+                    const data = JSON.parse(jsonData);
+                    
+                    document.getElementById('loading').style.display = 'none';
+                    
+                    const container = document.getElementById('data-container');
+                    let html = '<h2>User Data:</h2>';
+                    
+                    data.users.forEach(user => {
+                        html += `
+                            <div class="user-card">
+                                <h3>${user.name}</h3>
+                                <p><strong>ID:</strong> ${user.id}</p>
+                                <p><strong>Email:</strong> ${user.email}</p>
+                                <p><strong>City:</strong> ${user.city}</p>
+                            </div>
+                        `;
+                    });
+                    
+                    container.innerHTML = html;
+                } catch (error) {
+                    document.getElementById('loading').innerHTML = 'Error parsing JSON: ' + error.message;
+                }
+            }, 2000); 
+        }
+        window.onload = parseAndDisplayData;
+    </script>
+</body>
+</html>

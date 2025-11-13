@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+    <h1 id="myText">This is a heading</h1>
+    <button onclick="changeText()">Change Text</button>
+    <script>
+        function changeText(){
+            let element = document.getElementById("myText");
+            element.innerHTML = "Text changed using getElementById() method";
+        }
+    </script>
+</body>
+</html>

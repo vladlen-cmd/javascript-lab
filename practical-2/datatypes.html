@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript</title>
+</head>
+<body>
+    <h1>JavaScript Data Types</h1>
+    <div id="output"></div>
+
+    <script>
+        // String
+        let str = "Hello World";
+        
+        // Number
+        let num = 42;
+        let float = 3.14;
+        
+        // Boolean
+        let isTrue = true;
+        let isFalse = false;
+        
+        // Undefined
+        let undefinedVar;
+        
+        // Null
+        let nullVar = null;
+        
+        // Display results
+        document.getElementById('output').innerHTML = `
+            <p><strong>String:</strong> ${str} (type: ${typeof str})</p>
+            <p><strong>Number:</strong> ${num} (type: ${typeof num})</p>
+            <p><strong>Float:</strong> ${float} (type: ${typeof float})</p>
+            <p><strong>Boolean (true):</strong> ${isTrue} (type: ${typeof isTrue})</p>
+            <p><strong>Boolean (false):</strong> ${isFalse} (type: ${typeof isFalse})</p>
+            <p><strong>Undefined:</strong> ${undefinedVar} (type: ${typeof undefinedVar})</p>
+            <p><strong>Null:</strong> ${nullVar} (type: ${typeof nullVar})</p>
+        `;
+    </script>
+</body>
+</html>

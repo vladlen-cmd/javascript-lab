@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div id="output"></div>
+    
+    <script>
+        let text = "Hello world, this is a wonderful world!";
+        let output = document.getElementById('output');
+
+        let result1 = text.replace("world", "universe");
+        output.innerHTML += `<p>Original: ${text}</p>`;
+        output.innerHTML += `<p>Replace first 'world': ${result1}</p>`;
+
+        let result2 = text.replace(/world/g, "universe");
+        output.innerHTML += `<p>Replace all 'world': ${result2}</p>`;
+
+        let result3 = text.replace(/WORLD/gi, "universe");
+        output.innerHTML += `<p>Case-insensitive replace: ${result3}</p>`;
+
+        let result4 = text.replace(/\b\w{4}\b/g, function(match) {
+            return match.toUpperCase();
+        });
+        output.innerHTML += `<p>Uppercase 4-letter words: ${result4}</p>`;
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <label for="textInput">Text Input:</label>
+    <input type="text" id="textInput" onchange="handleTextChange(this)">
+    <p id="textOutput"></p>
+
+    <label for="colorSelect">Choose Color:</label>
+    <select id="colorSelect" onchange="handleColorChange(this)">
+        <option value="">Select a color</option>
+        <option value="red">Red</option>
+        <option value="blue">Blue</option>
+        <option value="green">Green</option>
+    </select>
+    <p id="colorOutput"></p>
+
+    <label>
+        <input type="checkbox" onchange="handleCheckboxChange(this)">
+        Subscribe to newsletter
+    </label>
+    <p id="checkboxOutput"></p>
+
+    <script>
+        function handleTextChange(element) {
+            document.getElementById('textOutput').textContent = 
+                'Text changed to: ' + element.value;
+        }
+        
+        function handleColorChange(element) {
+            document.getElementById('colorOutput').textContent = 
+                'Selected color: ' + element.value;
+            document.body.style.backgroundColor = element.value;
+        }
+        
+        function handleCheckboxChange(element) {
+            document.getElementById('checkboxOutput').textContent = 
+                'Newsletter subscription: ' + (element.checked ? 'Yes' : 'No');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Shopping Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Shopping Cart</h1>
+    </header>
+    <main>
+        <section class="products">
+            <h2>Products</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <h3>Apple</h3>
+                    <p>Price: ₹86.00</p>
+                    <input type="number" id="apple-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('apple', 86.00)">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>Banana</h3>
+                    <p>Price: ₹80.20</p>
+                    <input type="number" id="banana-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('banana', 80.20)">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>Orange</h3>
+                    <p>Price: ₹70.00</p>
+                    <input type="number" id="orange-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('orange', 70.00)">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>Milk</h3>
+                    <p>Price: ₹90.50</p>
+                    <input type="number" id="milk-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('milk', 90.50)">Add to Cart</button>
+                </div>
+
+                <div class="product-card">
+                    <h3>Eggs</h3>
+                    <p>Price: ₹60.00</p>
+                    <input type="number" id="eggs-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('eggs', 60.00)">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <h3>Chicken</h3>
+                    <p>Price: ₹250.00</p>
+                    <input type="number" id="chicken-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('chicken', 250.00)">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <h3>Rice</h3>
+                    <p>Price: ₹120.00</p>
+                    <input type="number" id="rice-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('rice', 120.00)">Add to Cart</button>
+               </div>
+                <div class="product-card">
+                    <h3>Wheat</h3>
+                    <p>Price: ₹50.00</p>
+                    <input type="number" id="wheat-flour-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('wheat flour', 50.00)">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <h3>Sugar</h3>
+                    <p>Price: ₹40.00</p>
+                    <input type="number" id="sugar-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('sugar', 40.00)">Add to Cart</button>
+                </div>
+                <div class="product-card">
+                    <h3>Salt</h3>
+                    <p>Price: ₹30.00</p>
+                    <input type="number" id="salt-qty" min="0" max="10" value="0">
+                    <button onclick="addToCart('salt', 30.00)">Add to Cart</button>
+                </div>
+        </section>
+
+        <section class="cart">
+            <h2>Shopping Cart</h2>
+            <div id="cart-items">
+                <p>Your cart is empty</p>
+            </div>
+            
+            <div class="coupon-section">
+                <h3>Discount Coupon</h3>
+                <input type="text" id="coupon-code" placeholder="Enter coupon code" maxlength="20">
+                <button onclick="applyCoupon()" class="coupon-btn">Apply Coupon</button>
+                <p id="coupon-message"></p>
+            </div>
+
+            <div class="bill-summary">
+                <div class="bill-line">
+                    <span>Subtotal: ₹<span id="subtotal">0.00</span></span>
+                </div>
+                <div class="bill-line" id="discount-line" style="display: none;">
+                    <span>Discount: -₹<span id="discount">0.00</span></span>
+                </div>
+                <div class="bill-line">
+                    <span>Tax (5% GST): ₹<span id="tax">0.00</span></span>
+                </div>
+                <div class="bill-line total">
+                    <span>Total: ₹<span id="total">0.00</span></span>
+                </div>
+                <button onclick="clearCart()" class="clear-btn">Clear Cart</button>
+                <button onclick="checkout()" class="checkout-btn">Checkout</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="index.js"></script>
+</body>
+</html>
